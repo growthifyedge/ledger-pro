@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LedgerPro</title>
+  <link rel="icon" type="image/jpeg" href="Logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="main-header">
+    <div class="logo-section">
+      <img src="Logo.jpeg" alt="Growthify Edge Logo" class="logo">
+
+      <div>
+        <h1>LedgerPro</h1>
+        <p>Cloud Based Customer Credit & Payment Management System</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div>Total Customers: <span id="totalCustomers">0</span></div>
+    <div>Total Credit: Rs. <span id="totalCredit">0</span></div>
+    <div>Total Paid: Rs. <span id="totalPaid">0</span></div>
+    <div>Outstanding: Rs. <span id="outstanding">0</span></div>
+  </section>
+
+  <section class="backup-actions">
+    <button id="printBtn" class="print-btn">Print / Save as PDF</button>
+    <button id="exportJsonBtn" class="export-btn">Export Backup File</button>
+    <button id="exportCsvBtn" class="csv-btn">Export Excel CSV</button>
+  </section>
+
+  <section class="form-box">
+    <h2 id="formTitle">Add Customer</h2>
+    <input type="hidden" id="editId">
+    <input type="text" id="name" placeholder="Customer Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="text" id="address" placeholder="Address">
+    <input type="number" id="openingBalance" placeholder="Opening Balance">
+    <input type="text" id="notes" placeholder="Notes">
+    <button id="saveCustomerBtn" onclick="saveCustomer()">
+      Save Customer </button> 
+      <button id="cancelEditBtn" class="cancel-btn" style="display:none;">Cancel Edit</button>
+  </section>
+
+  <section class="customer-section">
+    <input type="text" id="searchInput" placeholder="Search customer by name or phone">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Opening Balance</th>
+          <th>Total Paid</th>
+          <th>Remaining</th>
+          <th>Notes</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="customerTable"></tbody>
+    </table>
+  </section>
+
+  <div class="modal-overlay" id="customerModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Customer Profile</h2>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+
+  <footer class="footer">
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        <img src="Logo.jpeg" alt="Growthify Edge Logo" class="footer-logo">
+
+        <div>
+          <h3>Growthify Edge</h3>
+          <p>Business Software Development</p>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p><strong>LedgerPro</strong></p>
+        <p>Designed & Developed by Growthify Edge</p>
+        <p>Cloud Based Customer Credit Management System</p>
+      </div>
+
+    </div>
+  </footer>
+  <div id="toast" class="toast"></div>
+</body>
+
+</html>
